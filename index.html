@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كلمة طيبة – لعبة برمجة القصص</title>
+<style>
+:root{--bg:#f3effd;--panel:#fff;--ink:#3b2f63;--line:#d9d0f3;--hd:#855cd6;--ev:#ffab19;--lk:#9966ff;--mo:#4c97ff;--ok:#2e9e5b;--soft:#fff4d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1833;--panel:#2a2347;--ink:#efeaff;--line:#4a3f7a;--soft:#3a3156}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.7}
+header{background:var(--hd);color:#fff;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header b{font-size:20px}header .tabs{margin-inline-start:auto;font-size:14px;opacity:.95;display:flex;gap:8px}
+.tab{background:rgba(255,255,255,.2);padding:2px 12px;border-radius:8px}.tab.on{background:#fff;color:var(--hd);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:14px}
+.prog{display:flex;gap:6px;margin-bottom:10px}.prog i{flex:1;height:8px;border-radius:6px;background:var(--line)}.prog i.d{background:var(--ev)}
+.grid{display:grid;grid-template-columns:200px 1fr 340px;gap:12px;direction:ltr}
+.grid>*{direction:rtl}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.grid .stagebox{order:-1}}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px}
+.box h4{margin:0 0 8px;font-size:14px;color:var(--hd)}
+.pal{display:flex;flex-direction:column;gap:8px}
+.blk{direction:ltr;text-align:left;color:#fff;font:600 14px/1.3 "Segoe UI",Arial,sans-serif;padding:9px 12px;border-radius:8px;border:0;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.2);width:100%;display:block}
+.blk.hat{border-radius:22px 22px 8px 8px;padding-top:13px}
+.blk.ev{background:var(--ev)}.blk.lk{background:var(--lk)}.blk.mo{background:var(--mo)}
+.blk i{font-style:normal;background:#fff;color:#444;border-radius:10px;padding:1px 8px;margin:0 2px;unicode-bidi:isolate;direction:rtl;display:inline-block}
+.pal .blk:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.scr{min-height:300px;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px}
+.q{background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:17px}
+.stack{display:flex;flex-direction:column;gap:3px;margin-bottom:10px;max-width:300px}
+.stack .who{font-size:12px;font-weight:700;color:var(--hd)}
+.fb{min-height:30px;margin:8px 0;font-weight:600;padding:6px 10px;border-radius:10px}
+.fb.good{background:#dff5e7;color:#14633a}.fb.try{background:#fff0d6;color:#8a5a00}
+.btn{background:var(--hd);color:#fff;border:0;border-radius:24px;padding:10px 24px;font:700 16px inherit;font-family:inherit;cursor:pointer;margin:4px}
+.btn.alt{background:var(--ev);color:#4a3000}
+.btn:hover{filter:brightness(1.08)}
+.stg{position:relative;height:300px;border-radius:10px;overflow:hidden;background:linear-gradient(#fff4d6 0 72%,#d7c3a3 72%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stg{background:linear-gradient(#4a3f7a 0 72%,#6b5a4a 72%)}}
+.stg.big{height:340px}
+.sign{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#855cd6;color:#fff;padding:2px 14px;border-radius:8px;font-size:13px;white-space:nowrap}
+.shelf{position:absolute;top:50px;left:6%;width:22%;height:70px;background:repeating-linear-gradient(90deg,#4c97ff 0 12px,#ffab19 12px 22px,#9966ff 22px 34px);border-bottom:6px solid #8b5e34;border-radius:4px;opacity:.85}
+.tag{position:absolute;top:6px;left:8px;font:600 11px Arial;background:#fff;color:#555;padding:0 6px;border-radius:5px;direction:ltr}
+.spr{position:absolute;bottom:6px;width:96px;text-align:center}
+.spr.r{right:14%}.spr.l{left:26%}
+.spr svg{width:96px;height:auto}
+.spr small{display:block;font-weight:700;font-size:13px;color:#3b2f63;background:rgba(255,255,255,.85);border-radius:8px}
+.spr.on svg{animation:bn .6s infinite alternate}@keyframes bn{to{transform:translateY(-8px)}}
+.bub{position:absolute;max-width:62%;background:#fff;color:#222;border:2px solid #999;border-radius:16px;padding:6px 12px;font-size:15px;top:60px;z-index:2}
+.bub.r{right:8%}.bub.l{left:6%}
+.mail{position:absolute;top:150px;font-size:28px;animation:fly 1s forwards;z-index:3}
+@keyframes fly{from{right:22%}to{right:62%}}
+@keyframes fly2{from{left:30%}to{left:60%}}
+.verse{font-family:"Amiri","Noto Naskh Arabic",serif;font-size:21px;color:#14633a;background:#e9f8ef;border-radius:10px;padding:8px 12px;margin:6px 0;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.chip{background:var(--soft);padding:3px 12px;border-radius:14px;font-size:14px}
+.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden}.bar b{display:block;height:100%;background:var(--ok)}
+.sk{margin:10px 0}
+.center{text-align:center}
+.title{font-size:26px;margin:4px 0;color:var(--hd)}
+.stars{font-size:34px}
+</style>
+</head>
+<body>
+<header><b>🌳 كلمة طيبة</b><span>لعبة برمجة القصص</span><div class="tabs"><span class="tab on">Code</span><span class="tab">Costumes</span><span class="tab">Sounds</span></div></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const VERSE='﴿كَلِمَةً طَيِّبَةً كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي السَّمَاءِ﴾';
+const r={};let step=0;
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const blk=(t,c,hat)=>`<div class="blk ${c} ${hat?'hat':''}">${t}</div>`;
+
+function sprite(name,pin,dx){return `<svg viewBox="0 0 100 160"><path d="M30 70h40l10 80H20z" fill="#1f2a5a"/><rect x="40" y="64" width="20" height="26" fill="#fff"/><rect x="16" y="66" width="14" height="52" rx="7" fill="#fff" stroke="#d9d9e6"/><rect x="70" y="66" width="14" height="52" rx="7" fill="#fff" stroke="#d9d9e6"/><circle cx="23" cy="122" r="6" fill="#f1c9a5"/><circle cx="77" cy="122" r="6" fill="#f1c9a5"/><path d="M22 150h56v6H22z" fill="#17204a"/><ellipse cx="50" cy="44" rx="29" ry="33" fill="#fff" stroke="#d9d9e6"/><path d="M22 52q4 24 28 26q24-2 28-26l-8 22H30z" fill="#fff" stroke="#d9d9e6"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="#f1c9a5"/><circle cx="${43+dx}" cy="43" r="2.6" fill="#222"/><circle cx="${57+dx}" cy="43" r="2.6" fill="#222"/><path d="M44 54q6 6 12 0" stroke="#a0522d" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="62" cy="84" r="5" fill="${pin}"/></svg>`}
+function stageHTML(sp,txt,mail,look){
+  const dS=sp==='l'?-3:(look==='cam'?0:-3), dL=look==='cam'?0:3;
+  const bub=txt?`<div class="bub ${sp}">${txt}</div>`:'';
+  return `<div class="stg ${app.dataset.big?'big':''}"><span class="tag">Stage</span><div class="sign">ركن القصص والبرمجة</div><div class="shelf"></div>${bub}${mail?`<div class="mail" style="${sp==='l'?'animation-name:fly2;':''}">✉️</div>`:''}
+  <div class="spr r ${sp==='r'?'on':''}">${sprite('s','#ffab19',-3+(look==='cam'?3:0))}<small>Sprite1 · سارة</small></div>
+  <div class="spr l ${sp==='l'?'on':''}">${sprite('l','#4c97ff',3-(look==='cam'?3:0))}<small>Sprite2 · لينا</small></div></div>`}
+
+/* ---------- Intro ---------- */
+const lines=[
+ ['r','السلام عليكم يا لينا! 👋'],
+ ['l','وعليكم السلام ورحمة الله يا سارة! هل نصنع قصة في ركن القصص والبرمجة؟'],
+ ['r','فكرة رائعة! لنجعل قصتنا مليئة بالكلمات الطيبة.'],
+ ['l','صحيح! قال الله تعالى: <span class="verse" style="font-size:16px;padding:2px 8px">'+VERSE+'</span>'],
+ ['r','فلتكن كل رسالة نرسلها كلمة طيبة تنمو كالشجرة 🌱'],
+ ['cam','هيّا يا أصدقاء، اصنعوا قصصاً هادفة تنشر الخير! 🌟']];
+function intro(i=0){
+  app.dataset.big=1;const [sp,t]=lines[i];
+  const who=sp==='cam'?'r':sp;
+  app.innerHTML=`<div class="box"><div class="chips"><span class="chip">🧍‍♀️ سارة ولينا = Sprites</span><span class="chip">🏫 ركن القصص = Stage</span><span class="chip">💬 الحوار = Messages</span></div>
+  ${stageHTML(who,t,0,sp==='cam'?'cam':'')}
+  <div class="center" style="margin-top:8px"><button class="btn" id="nx">${i<lines.length-1?'التالي ◀':'ابدأ التحدي ◀'}</button></div></div>`;
+  if(sp==='cam'){document.querySelectorAll('.spr').forEach(e=>e.classList.add('on'));const b=document.querySelector('.bub');b.style.right='20%';b.style.top='40px'}
+  $('#nx').onclick=()=>i<lines.length-1?intro(i+1):introQ();
+}
+function introQ(){
+  app.dataset.big='';
+  app.innerHTML=`<div class="box center"><h2 class="title">سؤال تمهيدي 🤔</h2>
+  <div class="q">مَن بدأ الحوار أولاً؟</div><div id="o"><button class="btn" data-a="s">سارة</button><button class="btn" data-a="l">لينا</button></div>
+  <div class="fb" id="fb"></div><div id="more" style="display:none"><div class="q">وكيف نبدأ البرمجة في Scratch؟ نبدأ ببلوك البداية 👇</div>
+  <div style="max-width:260px;margin:auto">${blk('when green flag clicked 🚩','ev',1)}</div><p>هذا البلوك يشغّل السكربت عند الضغط على العلم الأخضر.</p>
+  <button class="btn alt" id="go">هيّا نلعب! ▶</button></div></div>`;
+  document.querySelectorAll('#o button').forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.a==='s';$('#fb').className='fb '+(ok?'good':'try');
+    $('#fb').textContent=ok?'أحسنت! سارة بدأت بالسلام 🌟':'قريب! تذكّر مَن قال «السلام عليكم» أولاً، جرّب مرة أخرى 😊';
+    if(ok)$('#more').style.display='block'});
+  $('#go').onclick=()=>stage1();
+}
+
+/* ---------- Shell ---------- */
+function shell(n,title,prompt,palette){
+  app.dataset.big='';
+  app.innerHTML=`<div class="prog">${[1,2,3].map(i=>`<i class="${i<=n?'d':''}"></i>`).join('')}</div>
+  <div class="grid"><div class="box"><h4>Blocks Palette</h4><div class="pal" id="pal">${palette||''}</div></div>
+  <div class="box scr"><h4>Scripts · ${title}</h4><div class="q">${prompt}</div><div id="sc"></div><div class="fb" id="fb"></div><div id="nxt"></div></div>
+  <div class="box stagebox"><h4>Stage</h4><div id="st">${stageHTML('r','',0)}</div></div></div>`;
+}
+const fb=(t,g)=>{const f=$('#fb');f.className='fb '+(g?'good':'try');f.textContent=t};
+const st=(sp,t,m)=>{$('#st').innerHTML=stageHTML(sp,t,m)};
+const nextBtn=(txt,fn)=>{$('#nxt').innerHTML=`<button class="btn alt">${txt}</button>`;$('#nxt').firstChild.onclick=fn};
+
+/* ---------- Stage 1 ---------- */
+function stage1(){
+  const opts=shuffle([
+   {h:'when green flag clicked 🚩',c:'ev',hat:1,ok:1},
+   {h:'when this sprite clicked',c:'ev',hat:1,m:'هذا يبدأ عند الضغط على الشخصية نفسها، أما نحن نريد العلم الأخضر 🚩'},
+   {h:'when I receive <i>message1</i>',c:'ev',hat:1,m:'هذا بلوك استقبال ينتظر رسالة، والحوار لم يبدأ بعد. فكّر في العلم الأخضر 🚩'},
+   {h:'move <i>10</i> steps',c:'mo',m:'هذا يحرّك الشخصية ولا يبدأ السكربت. ما البلوك الذي يبدأ عند العلم؟'}]);
+  shell(1,'سارة','🚩 المرحلة الأولى «انطلاق الحوار»: سارة تريد بدء الحوار عند الضغط على العلم الأخضر. اختر بلوك البداية:',opts.map((o,i)=>`<button class="blk ${o.c} ${o.hat?'hat':''}" data-i="${i}">${o.h}</button>`).join(''));
+  let tries=0,done=0;
+  document.querySelectorAll('#pal .blk').forEach(b=>b.onclick=()=>{
+    if(done)return;const o=opts[b.dataset.i];
+    if(!o.ok){tries++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fb(o.m+' (جرّب مرة أخرى)',0);return}
+    done=1;r.s1=tries?0.5:1;
+    $('#sc').innerHTML=`<div class="stack"><span class="who">سكربت سارة</span>${blk(o.h,'ev',1)}${blk('say <i>السلام عليكم</i> for 2 seconds','lk')}</div>`;
+    st('r','السلام عليكم 👋');fb('ممتاز! عند الضغط على 🚩 تبدأ سارة الحوار بالسلام 🌟',1);
+    nextBtn('المرحلة الثانية ◀',()=>stage2(0));});
+}
+
+/* ---------- Stage 2 ---------- */
+const sit=[
+ {t:'سارة قالت «السلام عليكم» وتريد أن تُخبر لينا كي تبدأ ردّها. ماذا تستخدم سارة؟',a:'b',sp:'r',say:'السلام عليكم',w:'سارة تُرسل'},
+ {t:'لينا تنتظر رسالة من سارة لتبدأ ردّها. ماذا تستخدم لينا؟',a:'w',sp:'l',say:'وعليكم السلام ورحمة الله',w:'لينا تستقبل'},
+ {t:'لينا أنهت ردّها وتريد أن تعطي الدور لسارة لتُكمل. ماذا تستخدم لينا؟',a:'b',sp:'l',say:'ما أجمل الكلمة الطيبة!',w:'لينا تُرسل'},
+ {t:'سارة تنتظر ردّ لينا لتُكمل كلامها. ماذا تستخدم سارة؟',a:'w',sp:'r',say:'صدقتِ يا لينا!',w:'سارة تستقبل'}];
+function stage2(i){
+  const s=sit[i];
+  const pal=shuffle([['b','broadcast <i>message1</i>','ev'],['w','when I receive <i>message1</i>','ev']]);
+  shell(2,'المرسِل والمستقبِل','📨 المرحلة الثانية «مَن المُرسِل ومَن المُستقبِل؟» — موقف '+(i+1)+' من 4<br>'+s.t,
+    pal.map(p=>`<button class="blk ${p[2]} ${p[0]==='w'?'hat':''}" data-k="${p[0]}">${p[1]}</button>`).join(''));
+  st(s.sp,s.say);
+  let tries=0,done=0;
+  document.querySelectorAll('#pal .blk').forEach(b=>b.onclick=()=>{
+    if(done)return;
+    if(b.dataset.k!==s.a){tries++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+      fb(s.a==='b'?'فكّر: من يريد إرسال الخبر للآخر؟ الإرسال يكون بـ broadcast. حاول ثانية 😊':'فكّر: من ينتظر الخبر؟ الانتظار والاستقبال يكون بـ when I receive. حاول ثانية 😊',0);return}
+    done=1;(r.s2=r.s2||[])[i]=tries?0.5:1;
+    $('#sc').innerHTML=`<div class="stack"><span class="who">${s.w}</span>${s.a==='b'?blk('broadcast <i>message1</i>','ev'):blk('when I receive <i>message1</i>','ev',1)}</div>`;
+    if(s.a==='b')st(s.sp,s.say,1);
+    fb(s.a==='b'?'أحسنت! broadcast يرسل الرسالة، وهو دور المُرسِل ✉️':'أحسنت! when I receive يستقبل الرسالة، وهو دور المُستقبِل 👂',1);
+    nextBtn(i<3?'الموقف التالي ◀':'المرحلة الثالثة ◀',()=>i<3?stage2(i+1):stage3());});
+}
+
+/* ---------- Stage 3 ---------- */
+const B3=[
+ {t:'when green flag clicked 🚩',c:'ev',hat:1,w:'r'},
+ {t:'say <i>السلام عليكم</i> for 2 seconds',c:'lk',w:'r',say:'السلام عليكم'},
+ {t:'broadcast <i>message1</i>',c:'ev',w:'r',mail:1},
+ {t:'when I receive <i>message1</i>',c:'ev',hat:1,w:'l'},
+ {t:'say <i>وعليكم السلام ورحمة الله</i> for 2 seconds',c:'lk',w:'l',say:'وعليكم السلام ورحمة الله'},
+ {t:'broadcast <i>message2</i>',c:'ev',w:'l',mail:1},
+ {t:'when I receive <i>message2</i>',c:'ev',hat:1,w:'r'},
+ {t:'say <i>الكلمة الطيبة كالشجرة الطيبة</i> for 2 seconds',c:'lk',w:'r',say:'الكلمة الطيبة كالشجرة الطيبة 🌳'}];
+function stage3(){
+  const pool=shuffle(B3.map((b,i)=>i));
+  shell(3,'سارة ولينا','🔁 المرحلة الثالثة «سلسلة الردود المتبادلة»: رتّب البلوكات بالتسلسل: سارة تبدأ بالسلام وترسل رسالة، ثم لينا تستقبل وتردّ وترسل، ثم تستقبل سارة وتُكمل.',
+    pool.map(i=>`<button class="blk ${B3[i].c} ${B3[i].hat?'hat':''}" data-i="${i}">${B3[i].t}</button>`).join(''));
+  let n=0,m=0;
+  const names={r:'سارة',l:'لينا'};
+  document.querySelectorAll('#pal .blk').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;if(b.disabled)return;
+    if(i!==n){m++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+      fb('ليس بعد 😊 الدور الآن على '+names[B3[n].w]+'. تذكّر: كل سكربت يبدأ بقبعة، وبعد الكلام تأتي الرسالة.',0);return}
+    b.disabled=true;b.style.opacity=.35;const o=B3[i];
+    if(o.hat||B3[i-1]&&B3[i-1].w!==o.w){}
+    const sc=$('#sc');
+    if(!sc.lastChild||sc.lastChild.dataset.w!==o.w){sc.insertAdjacentHTML('beforeend',`<div class="stack" data-w="${o.w}"><span class="who">سكربت ${names[o.w]}</span></div>`)}
+    sc.lastChild.insertAdjacentHTML('beforeend',blk(o.t,o.c,o.hat));
+    if(o.say)st(o.w,o.say,o.mail);
+    n++;fb('أحسنت! بلوك في مكانه الصحيح ✔',1);
+    if(n===B3.length){r.s3=m===0?1:m<=2?0.75:0.5;fb('رائع! الرسائل تتبادل بانتظام دون تداخل 🎉 اضغط «شغّل» لتشاهد الحوار',1);
+      $('#nxt').innerHTML='<button class="btn" id="pl">🚩 شغّل</button><button class="btn alt" id="fin">النهاية ◀</button>';
+      $('#fin').onclick=end;$('#pl').onclick=()=>{const seq=B3.filter(x=>x.say);seq.forEach((x,k)=>setTimeout(()=>st(x.w,x.say,0),k*1800))}}
+  });
+}
+
+/* ---------- End ---------- */
+function end(){
+  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const sk=[['بدء الحوار بـ when green flag clicked',r.s1??1],['تمييز المُرسِل (broadcast) والمُستقبِل (when I receive)',avg(r.s2||[1])],['تبادل الأدوار بين سارة ولينا',r.s3??1]];
+  const tot=Math.round(avg(sk.map(x=>x[1]))*100);
+  app.dataset.big='';
+  app.innerHTML=`<div class="box center"><div class="stars">${tot>=85?'⭐⭐⭐':tot>=65?'⭐⭐':'⭐'}</div>
+  <h2 class="title">أحسنت! أنت مبرمج/ة رائع/ة 🌟</h2>
+  <span class="verse">كَلِمَةً طَيِّبَةً كَشَجَرَةٍ طَيِّبَةٍ</span>
+  <p>الكلمة الطيبة مثل الشجرة الطيبة: جذورها ثابتة وخيرها يصل إلى السماء. اجعل قصصك في Scratch تنشر الخير والكلمات الطيبة 🌳</p>
+  <div style="max-width:520px;margin:auto;text-align:right"><div style="text-align:center;font-weight:700">نسبة الإتقان: ${tot}%</div>
+  ${sk.map(s=>`<div class="sk"><div>${s[0]}</div><div class="bar"><b style="width:${Math.round(s[1]*100)}%"></b></div></div>`).join('')}</div>
+  <p>كل محاولة تقرّبك من الإتقان، وسنتعلم أكثر في المرة القادمة 💜</p>
+  <button class="btn" id="again">العب مرة أخرى ↻</button></div>`;
+  $('#again').onclick=()=>{for(const k in r)delete r[k];intro(0)};
+}
+intro(0);
+</script>
+</body>
+</html>
